@@ -34,9 +34,14 @@ npm run dev
 
 ## 배포 (Vercel)
 
-1. GitHub `hwanys2/short` 저장소에 이 디렉터리 내용을 푸시합니다 (저장소 루트 = 이 프로젝트).
-2. Vercel에서 Import 후 위 환경 변수를 설정합니다.
-3. 도메인 `숏.한국`은 Vercel → Domains에서 추가하고 DNS를 안내대로 설정합니다.
+1. GitHub `hwanys2/short` 저장소에 이 디렉터리 내용을 푸시합니다 (저장소 루트 = 이 프로젝트). **이미 `main` 브랜치로 푸시된 상태입니다.**
+2. [Vercel Dashboard](https://vercel.com/new) → Import Git Repository → `hwanys2/short` 선택 → Framework Preset: **Next.js**.
+3. Environment Variables에 `DATABASE_URL`, `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL` 추가 후 Deploy.
+4. 커스텀 도메인 `숏.한국`(IDN): Vercel → Project → Domains에서 추가하고, 현재 DNS를 Vercel이 안내하는 A/CNAME으로 변경합니다. 전파 후에만 기존 호스팅을 끕니다.
+
+### 마이그레이션 SQL 트리거 오류 시
+
+`001_init.sql` 실행 시 트리거 구문 오류가 나면 Postgres 버전에 따라 `EXECUTE PROCEDURE`를 `EXECUTE FUNCTION`으로 바꿔 다시 실행해 보세요.
 
 ## 레거시 호환
 
