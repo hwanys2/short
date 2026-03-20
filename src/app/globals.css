@@ -1,0 +1,4 @@
+/* Bootstrap loaded via CDN in layout; keep file for Next requirement */
+body {
+  margin: 0;
+}

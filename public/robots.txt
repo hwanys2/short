@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /index.php
+Allow: /privacy.php
+Allow: /terms.php
+Allow: /contact.php
+Disallow: /install.php
+Disallow: /config.php
+Disallow: /functions.php
+
+Sitemap: https://숏.한국/sitemap.php 
